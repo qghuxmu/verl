@@ -11,6 +11,10 @@ train_files="['$math_train_path']"
 test_files="['$math_test_path']"
 
 
+echo "node rank: $NODE_RANK"
+echo "master addr: $MASTER_ADDR"
+
+
 if [ $NODE_RANK -eq 0 ]; then
     ray start --head --port=7890
 else
