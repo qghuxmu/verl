@@ -2,10 +2,10 @@ set -x
 
 export VLLM_ATTENTION_BACKEND=XFORMERS
 
-math_train_path=/public/home/ldk/users/wat/verl/custom/train_icl.parquet
-math_test_path=/public/home/ldk/users/wat/verl/custom/test.parquet
-model_path=/public/home/ldk/model_cards/Qwen3-1.7B-Base
-reward_fn_path=/public/home/ldk/users/wat/verl/custom/verl_math_verify.py
+math_train_path=.custom/train_icl.parquet
+math_test_path=.custom/test.parquet
+model_path=Qwen/Qwen3-4B-Base
+reward_fn_path=.custom/verl_math_verify.py
 
 train_files="['$math_train_path']"
 test_files="['$math_test_path']"
