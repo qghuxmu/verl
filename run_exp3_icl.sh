@@ -57,4 +57,4 @@ WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
     trainer.val_before_train=True \
     trainer.save_freq=10 \
     trainer.test_freq=10 \
-    trainer.total_epochs=2 2>&1 | tee qwen3_1.7b_icl.log
+    trainer.total_epochs=2
