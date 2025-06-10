@@ -16,8 +16,8 @@ echo "master addr: $MASTER_ADDR"
 
 
 if [ $NODE_RANK -eq 0 ]; then
-    ray start --head --port=7890
-    
+    ray start --head --port=6379
+
     WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
         algorithm.adv_estimator=grpo \
         data.train_files="$train_files" \
@@ -59,7 +59,7 @@ if [ $NODE_RANK -eq 0 ]; then
         trainer.test_freq=10 \
         trainer.total_epochs=2
 else
-    ray start --address=$MASTER_ADDR:7890
+    ray start --address=$MASTER_ADDR:6379
 fi
 
 
