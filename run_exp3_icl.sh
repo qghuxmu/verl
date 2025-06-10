@@ -12,9 +12,9 @@ test_files="['$math_test_path']"
 
 
 if [ $NODE_RANK -eq 0 ]; then
-    ray start --head --port=6379
+    ray start --head --port=7890
 else
-    ray start --address=$MASTER_ADDR:6379
+    ray start --address=$MASTER_ADDR:7890
 fi
 
 
