@@ -11,7 +11,8 @@ reward_fn_path=./custom/verl_math_verify.py
 train_files="['$math_train_path']"
 test_files="['$math_test_path']"
 
-
+echo "node count: $AZUREML_NODE_COUNT"
+echo "gpu per node: $GPU_PER_NODE_COUNT"
 echo "node rank: $NODE_RANK"
 echo "master addr: $MASTER_ADDR"
 
