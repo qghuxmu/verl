@@ -21,7 +21,6 @@ echo "master addr: $MASTER_ADDR"
 #     ray start --head --port=6379
 # else
 #     ray start --address=$MASTER_ADDR:6379
-#     sleep 1d
 # fi
 
 
@@ -63,8 +62,6 @@ WANDB_MODE=offline python3 -m torch.distributed.run --nnodes=$AZUREML_NODE_COUNT
     trainer.logger=['console','wandb'] \
     trainer.project_name='simplerl_icl' \
     trainer.experiment_name='qwen3_1.7b_math35_icl' \
-    trainer.n_gpus_per_node=$GPU_PER_NODE_COUNT \
-    trainer.nnodes=$AZUREML_NODE_COUNT \
     trainer.val_before_train=True \
     trainer.save_freq=10 \
     trainer.test_freq=10 \
