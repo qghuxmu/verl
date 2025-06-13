@@ -20,6 +20,7 @@ if [ $NODE_RANK -eq 0 ]; then
     ray start --head --port=6379
 else
     ray start --address=$MASTER_ADDR:6379
+    sleep 1d
 fi
 
 
