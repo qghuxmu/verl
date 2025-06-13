@@ -15,11 +15,11 @@ echo "node rank: $NODE_RANK"
 echo "master addr: $MASTER_ADDR"
 
 
-# if [ $NODE_RANK -eq 0 ]; then
-#     ray start --head --port=6379
-# else
-#     ray start --address=$MASTER_ADDR:6379
-# fi
+if [ $NODE_RANK -eq 0 ]; then
+    ray start --head --port=6379
+else
+    ray start --address=$MASTER_ADDR:6379
+fi
 
 
 WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
@@ -44,12 +44,14 @@ WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
     actor_rollout_ref.model.enable_gradient_checkpointing=True \
     actor_rollout_ref.actor.fsdp_config.param_offload=False \
     actor_rollout_ref.actor.fsdp_config.optimizer_offload=False \
-    actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu=16 \
+    actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True \
+    actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=20480 \
     actor_rollout_ref.rollout.tensor_model_parallel_size=1 \
     actor_rollout_ref.rollout.name=vllm \
     actor_rollout_ref.rollout.gpu_memory_utilization=0.6 \
     actor_rollout_ref.rollout.n=8 \
-    actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu=16 \
+    actor_rollout_ref.ref.log_prob_use_dynamic_bsz=True \
+    actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=20480 \
     actor_rollout_ref.ref.fsdp_config.param_offload=True \
     algorithm.kl_ctrl.kl_coef=0.001 \
     custom_reward_function.path=$reward_fn_path \
