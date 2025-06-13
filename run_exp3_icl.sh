@@ -23,7 +23,7 @@ else
     ray start --address=$MASTER_ADDR:6379
 fi
 
-sleep 30
+sleep 90
 
 WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
     algorithm.adv_estimator=grpo \
