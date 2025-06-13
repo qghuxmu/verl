@@ -16,11 +16,11 @@ echo "node rank: $NODE_RANK"
 echo "master addr: $MASTER_ADDR"
 
 
-# if [ $NODE_RANK -eq 0 ]; then
-#     ray start --head --port=6379
-# else
-#     ray start --address=$MASTER_ADDR:6379
-# fi
+if [ $NODE_RANK -eq 0 ]; then
+    ray start --head --port=6379
+else
+    ray start --address=$MASTER_ADDR:6379
+fi
 
 
 WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
