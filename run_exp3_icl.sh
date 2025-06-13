@@ -16,15 +16,16 @@ echo "node rank: $NODE_RANK"
 echo "master addr: $MASTER_ADDR"
 
 
-if [ $NODE_RANK -eq 0 ]; then
-    ray start --head --port=6379
-else
-    ray start --address=$MASTER_ADDR:6379
-    sleep 1d
-fi
+# if [ $NODE_RANK -eq 0 ]; then
+#     ray start --head --port=6379
+# else
+#     ray start --address=$MASTER_ADDR:6379
+#     sleep 1d
+# fi
 
 
-WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
+WANDB_MODE=offline python3 -m torch.distributed.run --nnodes=$AZUREML_NODE_COUNT --nproc_per_node=$GPU_PER_NODE_COUNT \
+    --node_rank=$NODE_RANK --master_addr=$MASTER_ADDR --master_port=$6379 -m verl.trainer.main_ppo \
     algorithm.adv_estimator=grpo \
     data.train_files="$train_files" \
     data.val_files="$test_files" \
