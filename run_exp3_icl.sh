@@ -21,8 +21,9 @@ echo "master addr: $MASTER_ADDR"
 #     ray start --address=$MASTER_ADDR:6379
 # fi
 
+export WANDB_API_KEY="9b8b34e634d10e0ebb5a7f9fc7233618ec262f2b"
 
-WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
+python3 -m verl.trainer.main_ppo \
     algorithm.adv_estimator=grpo \
     data.train_files="$train_files" \
     data.val_files="$test_files" \
