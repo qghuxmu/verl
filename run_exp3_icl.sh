@@ -2,7 +2,7 @@ set -x
 
 export VLLM_ATTENTION_BACKEND=XFORMERS
 export HYDRA_FULL_ERROR=1
-export WANDB_API_KEY="4039be8f46d3f1bf00274658db376a4dee152cd4"
+# export WANDB_API_KEY="4039be8f46d3f1bf00274658db376a4dee152cd4"
 
 
 math_train_path=./custom/train_icl.parquet
@@ -26,7 +26,7 @@ else
 fi
 
 
-python3 -m verl.trainer.main_ppo \
+WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
     algorithm.adv_estimator=grpo \
     data.train_files="$train_files" \
     data.val_files="$test_files" \
@@ -54,6 +54,7 @@ python3 -m verl.trainer.main_ppo \
     actor_rollout_ref.rollout.n=8 \
     actor_rollout_ref.ref.fsdp_config.param_offload=True \
     algorithm.kl_ctrl.kl_coef=0.001 \
+    custom_reward_function.path=$reward_fn_path \
     trainer.critic_warmup=0 \
     trainer.logger=['console','wandb'] \
     trainer.project_name='simplerl_icl' \
