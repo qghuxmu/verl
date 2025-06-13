@@ -2,6 +2,8 @@ set -x
 
 export VLLM_ATTENTION_BACKEND=XFORMERS
 export HYDRA_FULL_ERROR=1
+export WANDB_API_KEY="4039be8f46d3f1bf00274658db376a4dee152cd4"
+
 
 math_train_path=./custom/train_icl.parquet
 math_test_path=./custom/test.parquet
@@ -23,9 +25,8 @@ else
     ray start --address=$MASTER_ADDR:6379
 fi
 
-sleep 90
 
-WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
+python3 -m verl.trainer.main_ppo \
     algorithm.adv_estimator=grpo \
     data.train_files="$train_files" \
     data.val_files="$test_files" \
