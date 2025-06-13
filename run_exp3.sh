@@ -4,7 +4,7 @@ export VLLM_ATTENTION_BACKEND=XFORMERS
 
 math_train_path=./custom/train.parquet
 math_test_path=./custom/test.parquet
-model_path=wen/Qwen3-4B-Base
+model_path=Qwen/Qwen3-4B-Base
 reward_fn_path=./custom/verl_math_verify.py
 
 train_files="['$math_train_path']"
