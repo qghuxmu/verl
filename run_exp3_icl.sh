@@ -15,11 +15,11 @@ echo "node rank: $NODE_RANK"
 echo "master addr: $MASTER_ADDR"
 
 
-# if [ $NODE_RANK -eq 0 ]; then
-#     ray start --head --port=6379
-# else
-#     ray start --address=$MASTER_ADDR:6379
-# fi
+if [ $NODE_RANK -eq 0 ]; then
+    ray start --head --port=6379
+else
+    ray start --address=$MASTER_ADDR:6379
+fi
 
 export WANDB_API_KEY="9b8b34e634d10e0ebb5a7f9fc7233618ec262f2b"
 
