@@ -4,7 +4,7 @@ export VLLM_ATTENTION_BACKEND=XFORMERS
 
 math_train_path=./custom/train.parquet
 math_test_path=./custom/test.parquet
-model_path=Qwen/Qwen3-1.7B
+model_path=Qwen/Qwen3-1.7B-Base
 reward_fn_path=./custom/verl_math_verify.py
 
 train_files="['$math_train_path']"
@@ -43,7 +43,7 @@ WANDB_MODE=offline python3 -m verl.trainer.main_ppo \
     trainer.critic_warmup=0 \
     trainer.logger=['console','wandb'] \
     trainer.project_name='simplerl' \
-    trainer.experiment_name='qwen3_1b_math35_ext' \
+    trainer.experiment_name='qwen3_1.7b_base_math35_ext' \
     trainer.n_gpus_per_node=$GPU_PER_NODE_COUNT \
     trainer.nnodes=$AZUREML_NODE_COUNT \
     trainer.save_freq=10 \
