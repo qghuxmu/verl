@@ -36,8 +36,8 @@ storage:
  
 jobs:
 - name: qwen3-30b-a3b-20250730-test
-  # sku: 1x80G8-H100-IB-NvLink
-  sku: 1x80G8-A100-IB-NvLink
+  sku: 1x80G8-H100-IB-NvLink
+  # sku: 1x80G8-A100-IB-NvLink
   # sla_tier: Premium
   sla_tier: Standard
   priority: High
