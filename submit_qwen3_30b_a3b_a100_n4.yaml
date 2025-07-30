@@ -9,34 +9,35 @@ environment:
   image: verl/verl:ngc-th2.6.0-cu126-vllm0.8.4-flashinfer0.2.2-cxx11abi0
   registry: msraairgroup.azurecr.io
   setup:
-    - export GPU_PER_NODE_COUNT=8
+    - export GPU_PER_NODE_COUNT=4
     - export AZUREML_NODE_COUNT=1
     - apt update
     - apt install -y python3-dev
     - pip install --upgrade pip
     - 'pip install -e .[vllm]'
     - pip install math-verify
+
 code:
   # local directory of the code. this will be uploaded to the server.
   # $CONFIG_DIR is expanded to the directory of this config file
   local_dir: $CONFIG_DIR
   remote_dir: qingguo/qwen3-30b-a3b-20250729-test
 
-# storage:
-#   input:
-#     storage_account_name: yeyuninterns
-#     container_name: yaoxiang-wang
-#     mount_dir: /mnt/yaoxiang-wang-yeyuninterns
-#   output:
-#     storage_account_name: yeyuninterns
-#     container_name: yaoxiang-wang
-#     mount_dir: /mnt/yaoxiang-wang-yeyuninterns-out
+storage:
+  input:
+    storage_account_name: yeyuninterns
+    container_name: yaoxiang-wang
+    mount_dir: /mnt/yaoxiang-wang-yeyuninterns
+  output:
+    storage_account_name: yeyuninterns
+    container_name: yaoxiang-wang
+    mount_dir: /mnt/yaoxiang-wang-yeyuninterns-out
   
  
 jobs:
-- name: qwen3-30b-a3b-20250729-test
-  sku: 1x80G8-H100-IB-NvLink
-  # sku: 1x80G8-A100-IB-NvLink
+- name: qwen3-30b-a3b-20250730-test
+  # sku: 1x80G8-H100-IB-NvLink
+  sku: 1x80G4-A100-NvLink
   # sla_tier: Premium
   sla_tier: Standard
   priority: High
