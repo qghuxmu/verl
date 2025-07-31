@@ -43,6 +43,8 @@ jobs:
   priority: High
   # reference: https://amulet-docs.azurewebsites.net/main/advanced/51_distributed.html
   command:
+    - pwd
+    - sleep 1d
     - bash run_qwen3_30b_a3b.sh
   mpi: False
   process_count_per_node: 1
