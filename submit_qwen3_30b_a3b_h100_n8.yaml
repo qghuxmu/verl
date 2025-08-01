@@ -21,7 +21,7 @@ code:
   # local directory of the code. this will be uploaded to the server.
   # $CONFIG_DIR is expanded to the directory of this config file
   local_dir: $CONFIG_DIR
-  remote_dir: qingguo/qwen3-30b-a3b-20250729-test
+  remote_dir: qingguo/qwen3-30b-a3b-test
 
 storage:
   input:
@@ -35,7 +35,7 @@ storage:
   
  
 jobs:
-- name: qwen3-30b-a3b-20250730-test
+- name: qwen3-30b-a3b-test
   sku: 1x80G8-H100-IB-NvLink
   # sku: 1x80G8-A100-IB-NvLink
   # sla_tier: Premium
