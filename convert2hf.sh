@@ -6,7 +6,7 @@ experiment_name=${EXPERIMENT_NAME}
 for step in $(seq 10 10 140); do
     echo "Merging model at global_step_$step..."
 
-    local_dir="/mnt/yaoxiang-wang-yeyuninterns-out/qingguo/${project_name}/${experiment_name}/global_step_${step}/actor"
+    local_dir="/mnt/blob-yaoxiangwang-yeyuninterns-out/qingguo/${project_name}/${experiment_name}/global_step_${step}/actor"
     target_dir="${local_dir}/huggingface"
 
     # 判断local_dir是否存在

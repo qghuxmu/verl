@@ -27,11 +27,11 @@ storage:
   input:
     storage_account_name: yeyuninterns
     container_name: yaoxiang-wang
-    mount_dir: /mnt/yaoxiang-wang-yeyuninterns
+    mount_dir: /mnt/blob-yaoxiangwang-yeyuninterns
   output:
     storage_account_name: yeyuninterns
     container_name: yaoxiang-wang
-    mount_dir: /mnt/yaoxiang-wang-yeyuninterns-out
+    mount_dir: /mnt/blob-yaoxiangwang-yeyuninterns-out
   
  
 jobs:
